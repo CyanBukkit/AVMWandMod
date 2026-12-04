@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "L",
+    "S"
+  ],
+  "key": {
+    "L": "minecraft:lapis_block",
+    "S": "avmwandmod:commandblock"
+  },
+  "result": {
+    "id": "avmwandmod:lapiswand",
+    "count": 1
+  }
+}

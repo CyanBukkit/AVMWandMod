@@ -1,0 +1,40 @@
+{
+  "itemGroup.avmwandmod.staffs": "AVM 法杖",
+  "key.category.avmwandmod.staffs": "AVM 法杖",
+  "key.avmwandmod.open_command": "打开法杖指令",
+  "key.avmwandmod.cycle_mode": "切换创造块法杖",
+
+  "item.avmwandmod.red": "空红色法杖",
+  "item.avmwandmod.red.tooltip": "尚未充能的红色法杖。",
+  "item.avmwandmod.red.hint": "右键放出一小段火花。",
+
+  "item.avmwandmod.creative": "创造块法杖",
+  "item.avmwandmod.creative.tooltip": "同人法杖：可以创造方块、擦除方块，或射出橙色光束。",
+  "item.avmwandmod.creative.mode": "模式：%s",
+  "item.avmwandmod.creative.controls": "右键施放。潜行右键或按 V 切换模式。",
+  "item.avmwandmod.creative.warn": "擦除模式会破坏方块，可能毁档。玩之前请备份世界。",
+  "item.avmwandmod.mode.create": "创造",
+  "item.avmwandmod.mode.erase": "擦除",
+  "item.avmwandmod.mode.surge": "冲击",
+
+  "item.avmwandmod.commandblock": "红色命令块法杖",
+  "item.avmwandmod.commandblock.tooltip": "保存一条指令，并以你的身份执行。",
+  "item.avmwandmod.lapiswand": "青金石命令块法杖",
+  "item.avmwandmod.lapiswand.tooltip": "保存一条指令，并以蓝色光环施放。",
+  "item.avmwandmod.command.empty": "尚未保存指令。",
+  "item.avmwandmod.command.hint": "按 B 输入指令。权限与你自己输入聊天指令相同。",
+
+  "screen.avmwandmod.command": "红色命令法杖",
+  "screen.avmwandmod.lapis": "青金石命令法杖",
+  "screen.avmwandmod.command_field": "指令",
+  "screen.avmwandmod.confirm": "确认键入",
+  "screen.avmwandmod.warn": "以你的身份执行。破坏性指令前请备份世界。",
+
+  "message.avmwandmod.mode": "法杖模式：%s",
+  "message.avmwandmod.no_command": "按 B 保存一条指令。",
+  "message.avmwandmod.command_set": "已保存 %s",
+  "message.avmwandmod.command_cleared": "已清除保存的指令。",
+  "message.avmwandmod.need_command_staff": "请手持命令法杖。",
+  "message.avmwandmod.no_room": "那里没有空间创造方块。",
+  "message.avmwandmod.erase_nothing": "那里没有可以擦除的方块。"
+}

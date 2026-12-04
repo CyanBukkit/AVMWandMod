@@ -1,64 +1,81 @@
 package net.lanternmc.avmwandmod;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.lanternmc.avmwandmod.NBT.CopyItem;
-import net.lanternmc.avmwandmod.red.CommandWand;
-import net.lanternmc.avmwandmod.red.RedWands;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.entity.damage.DamageSource;
+import net.lanternmc.avmwandmod.item.CommandStaffItem;
+import net.lanternmc.avmwandmod.item.EmptyStaffItem;
+import net.lanternmc.avmwandmod.item.KingStaffItem;
+import net.lanternmc.avmwandmod.network.StaffNetworking;
+import net.lanternmc.avmwandmod.staff.StaffComponents;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemGroups;
+import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
-import net.minecraft.util.ActionResult;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import net.minecraft.world.World;
+import net.minecraft.util.Rarity;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import java.io.File;
+public final class AVMWandMod implements ModInitializer {
+    public static final String MOD_ID = "avmwandmod";
+    public static final Logger LOGGER = LoggerFactory.getLogger("AVMWandMod");
 
-public class AVMWandMod implements ModInitializer {
+    public static final RegistryKey<ItemGroup> STAFF_GROUP_KEY = RegistryKey.of(RegistryKeys.ITEM_GROUP, id("staffs"));
 
-    public static final Item AVM_WAND_EMPTY =
-            Registry.register(Registries.ITEM, new Identifier("avmwandmod", "red"),
-                    new Item(new FabricItemSettings().maxCount(1)));
-    public static final Item AVM_WAND_MC =
-            Registry.register(Registries.ITEM, new Identifier("avmwandmod", "creative"),
-                    new RedWands(new FabricItemSettings().maxCount(1)));
-    public static final Item AVM_WAND_CB =
-            Registry.register(Registries.ITEM, new Identifier("avmwandmod", "commandblock"),
-                    new CommandWand(new FabricItemSettings().maxCount(1)));
-    public static final Item AVM_WAND_LCB =
-            Registry.register(Registries.ITEM, new Identifier("avmwandmod", "lapiswand"),
-                    new CommandWand(new FabricItemSettings().maxCount(1)));
+    public static Item emptyStaff;
+    public static Item kingStaff;
+    public static Item commandStaff;
+    public static Item lapisStaff;
 
+    public static Identifier id(String path) {
+        return Identifier.of(MOD_ID, path);
+    }
 
     @Override
     public void onInitialize() {
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(content -> {
-            content.add(AVM_WAND_EMPTY);
-            content.add(AVM_WAND_MC);
-            content.add(AVM_WAND_CB);
-            content.add(AVM_WAND_LCB);
+        StaffComponents.register();
+
+        emptyStaff = register("red", new EmptyStaffItem(staffSettings(Rarity.COMMON)));
+        kingStaff = register("creative", new KingStaffItem(staffSettings(Rarity.EPIC)));
+        commandStaff = register("commandblock", new CommandStaffItem(staffSettings(Rarity.RARE), false));
+        lapisStaff = register("lapiswand", new CommandStaffItem(staffSettings(Rarity.UNCOMMON), true));
+
+        Registry.register(Registries.ITEM_GROUP, STAFF_GROUP_KEY, FabricItemGroup.builder()
+                .icon(() -> new ItemStack(kingStaff))
+                .displayName(Text.translatable("itemGroup.avmwandmod.staffs"))
+                .entries((context, entries) -> {
+                    entries.add(emptyStaff);
+                    entries.add(kingStaff);
+                    entries.add(commandStaff);
+                    entries.add(lapisStaff);
+                })
+                .build());
+
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> {
+            entries.add(emptyStaff);
+            entries.add(kingStaff);
+            entries.add(commandStaff);
+            entries.add(lapisStaff);
         });
-        File xe = new File("");
-        Block block = Registries.BLOCK.get(new Identifier("minecraft", "stone"));
-        System.out.println(xe.getAbsolutePath());
-        AttackBlockCallback.EVENT.register((player, world, hand, pos, direction) -> {
-            BlockState state = world.getBlockState(pos);
-            /* 手动的旁观者检查是必要的，因为 AttackBlockCallbacks 会在旁观者检查之前应用 */
-            if (state.isToolRequired() && !player.isSpectator() &&
-                    player.getMainHandStack().isEmpty()) {
-                player.damage(DamageSource.GENERIC, 1.0F);
-            }
-            return ActionResult.PASS;
-        });
-        // Use fabric change block at world 0, 100, 0 to stone
-        // world.setBlockState(new BlockPos(0, 100, 0), Blocks.STONE.getDefaultState());
-        World world = player.world;
+
+        StaffNetworking.register();
+        LOGGER.info("AVMWandMod ready. Back up your world before using the create-block staff.");
     }
 
+    private static Item.Settings staffSettings(Rarity rarity) {
+        return new Item.Settings()
+                .maxCount(1)
+                .component(DataComponentTypes.RARITY, rarity);
+    }
+
+    private static Item register(String path, Item item) {
+        return Registry.register(Registries.ITEM, id(path), item);
+    }
 }

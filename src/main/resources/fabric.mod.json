@@ -3,11 +3,15 @@
   "id": "avmwandmod",
   "version": "${version}",
   "name": "AVMWandMod",
-  "description": "",
-  "authors": [],
-  "contact": {},
+  "description": "Fan-made Fabric staffs: an empty red staff, a create-block staff, and lapis/command staffs that store a command. Not an official Alan Becker or Mojang project. Back up your world before using the create-block staff.",
+  "authors": [
+    "CyanBukkit"
+  ],
+  "contact": {
+    "repo": "https://github.com/CyanBukkit/AVMWandMod"
+  },
   "license": "MIT",
-  "icon": "assets/AVMWandMod/icon.png",
+  "icon": "assets/avmwandmod/icon.png",
   "environment": "*",
   "entrypoints": {
     "client": [
@@ -18,11 +22,12 @@
     ]
   },
   "mixins": [
-    "AVMWandMod.mixins.json"
+    "avmwandmod.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.14.12",
-    "fabric": "*",
-    "minecraft": "1.19.3"
+    "fabricloader": ">=0.17.3",
+    "fabric-api": "*",
+    "minecraft": "1.21.11",
+    "java": ">=21"
   }
 }

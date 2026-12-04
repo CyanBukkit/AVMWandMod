@@ -1,6 +1,40 @@
 {
-  "item.avmwandmod.red": "空红色法杖",
-  "item.avmwandmod.creative": "创造块法杖",
-  "item.avmwandmod.commandblock": "红色命令块法杖",
-  "item.avmwandmod.lapiswand": "青金石命令块法杖"
+  "itemGroup.avmwandmod.staffs": "AVM Wands",
+  "key.category.avmwandmod.staffs": "AVM Wands",
+  "key.avmwandmod.open_command": "Open Staff Command",
+  "key.avmwandmod.cycle_mode": "Cycle Create-Block Staff",
+
+  "item.avmwandmod.red": "Empty Red Staff",
+  "item.avmwandmod.red.tooltip": "An uncharged red staff.",
+  "item.avmwandmod.red.hint": "Right-click for a short spark.",
+
+  "item.avmwandmod.creative": "Create-Block Staff",
+  "item.avmwandmod.creative.tooltip": "Fan staff that creates blocks, erases them, or fires an orange beam.",
+  "item.avmwandmod.creative.mode": "Mode: %s",
+  "item.avmwandmod.creative.controls": "Right-click to cast. Sneak-use or V to change mode.",
+  "item.avmwandmod.creative.warn": "Erase mode destroys blocks and can wreck a world. Back up first.",
+  "item.avmwandmod.mode.create": "Create",
+  "item.avmwandmod.mode.erase": "Erase",
+  "item.avmwandmod.mode.surge": "Surge",
+
+  "item.avmwandmod.commandblock": "Red Command Block Staff",
+  "item.avmwandmod.commandblock.tooltip": "Stores one command and runs it as you.",
+  "item.avmwandmod.lapiswand": "Lapis Command Block Staff",
+  "item.avmwandmod.lapiswand.tooltip": "Stores one command and casts it in a blue ring.",
+  "item.avmwandmod.command.empty": "No command stored.",
+  "item.avmwandmod.command.hint": "Press B to type a command. It uses your permission level.",
+
+  "screen.avmwandmod.command": "Red Command Staff",
+  "screen.avmwandmod.lapis": "Lapis Command Staff",
+  "screen.avmwandmod.command_field": "Command",
+  "screen.avmwandmod.confirm": "Store command",
+  "screen.avmwandmod.warn": "Runs as you. Back up the world before a destructive command.",
+
+  "message.avmwandmod.mode": "Staff mode: %s",
+  "message.avmwandmod.no_command": "Press B to store a command.",
+  "message.avmwandmod.command_set": "Stored %s",
+  "message.avmwandmod.command_cleared": "Cleared the stored command.",
+  "message.avmwandmod.need_command_staff": "Hold a command staff.",
+  "message.avmwandmod.no_room": "No room to create blocks there.",
+  "message.avmwandmod.erase_nothing": "Nothing there can be erased."
 }
