@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "OCO",
+    "RSR",
+    "BGB"
+  ],
+  "key": {
+    "O": "minecraft:orange_concrete",
+    "C": "minecraft:nether_star",
+    "R": "minecraft:redstone_block",
+    "S": "avmwandmod:red",
+    "B": "minecraft:blaze_rod",
+    "G": "minecraft:gold_block"
+  },
+  "result": {
+    "id": "avmwandmod:creative",
+    "count": 1
+  }
+}
