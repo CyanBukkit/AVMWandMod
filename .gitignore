@@ -116,3 +116,6 @@ run/
 
 # Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
 !gradle-wrapper.jar
+
+# Ship the built mod jar with the pull request so it can be downloaded from git.
+!dist/AVMWandMod-1.1.0.jar
